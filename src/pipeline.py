@@ -34,6 +34,6 @@ class DataPipeline:
             df.to_csv(self.output_file, index=False, encoding='utf-8')
             logging.info("Data successfully saved.")
             return True
-        except Exception as e:
+        except OSError as e:
             logging.error(f"Failed to save data: {e}")
             return False
